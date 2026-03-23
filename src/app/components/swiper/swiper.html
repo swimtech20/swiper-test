@@ -1,0 +1,44 @@
+<!-- Custom Prev Button -->
+<button
+  class="swiper-btn-prev d-none d-lg-flex position-absolute align-items-center justify-content-center"
+  aria-label="Previous"
+  (mouseenter)="prevHovered = true"
+  (mouseleave)="prevHovered = false"
+  (click)="slidePrev()"
+  [style.box-shadow]="
+    prevHovered ? '0 .5rem 1rem rgba(0,0,0,.15)' : 'var(--elevation-sm, 0 1px 3px rgba(0,0,0,.1))'
+  "
+  [style.transform]="prevHovered ? 'translateY(calc(-50% - 2px))' : 'translateY(-50%)'"
+>
+  <span class="material-icons">chevron_left</span>
+</button>
+
+<!-- Custom Next Button -->
+<button
+  class="swiper-btn-next d-none d-lg-flex position-absolute align-items-center justify-content-center"
+  aria-label="Next"
+  (mouseenter)="nextHovered = true"
+  (mouseleave)="nextHovered = false"
+  (click)="slideNext()"
+  [style.box-shadow]="
+    nextHovered ? '0 .5rem 1rem rgba(0,0,0,.15)' : 'var(--elevation-sm, 0 1px 3px rgba(0,0,0,.1))'
+  "
+  [style.transform]="nextHovered ? 'translateY(calc(-50% - 2px))' : 'translateY(-50%)'"
+>
+  <span class="material-icons">chevron_right</span>
+</button>
+
+<swiper-container #swiperEl init="false">
+  @for (item of items; track item.label) {
+    <swiper-slide>
+      <button
+        type="button"
+        class="i-want-card d-flex flex-column align-items-center justify-content-center gap-3 rounded-3 w-100 border-0"
+        (click)="onItemClick(item)"
+      >
+        <i class="material-icons">{{ item.icon }}</i>
+        <span class="text-center text-dark">{{ item.label }}</span>
+      </button>
+    </swiper-slide>
+  }
+</swiper-container>
